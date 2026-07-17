@@ -1,0 +1,6 @@
+# Stable IMU alias for tracer4.
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="90be7351a963ec11995a51ebee680de7", GROUP:="dialout", MODE:="0660", SYMLINK+="imu"
+
+# The tracer4 force adapter is currently unplugged. Other cars use one FT232R;
+# this fallback creates the expected alias when that adapter is connected.
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", GROUP:="dialout", MODE:="0660", SYMLINK+="force_sensor"

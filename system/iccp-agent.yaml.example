@@ -1,0 +1,39 @@
+robotId: robot-4
+robotName: robot-4
+robotType: AGV
+operatorUrl: "http://192.168.50.42:30091"
+heartbeatIntervalSeconds: 30
+listenPort: 8090
+dockerEndpoint: "unix:///var/run/docker.sock"
+enableDDSRouter: false
+rosSetupScript: "/usr/local/lib/iccp-agent/setup.bash"
+commProbeDomainId: 36
+commProbeIntervalSeconds: 60
+commProbeTopics:
+  - /tracer4/odometry/filtered
+  - /tracer4/IMU_data
+  - /tracer4/scan
+  - /tracer4/cmd_vel
+# customMetrics:
+#   - name: processing_rate
+#     collectCommand: "ros2 topic hz /scan --window 10 2>&1 | tail -1"
+#     collectInterval: 30
+#   - name: map_quality
+#     collectCommand: "curl -s http://localhost:8080/metrics/map_quality"
+#     collectInterval: 60
+
+robotInfo:
+  defaultInterval: 30
+  collectorsDir: /etc/iccp-agent/collectors.d
+  parallel: false
+  collectors:
+    - name: cpu_temp
+      type: command
+      command: "cat /sys/class/thermal/thermal_zone0/temp"
+      unit: mdegC
+      interval: 30
+    - name: battery
+      type: command
+      command: "timeout 3 bash /home/skki/check_voltage.sh 2>/dev/null | head -1 | sed 's/Battery=//; s/ V//'"
+      unit: V
+      interval: 30

@@ -1,0 +1,8 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlP1p1s0         DOWN           
+can0             DOWN           
+enP8p1s0         UP             192.168.50.54/24 fd57:2719:9995::5d9/128 fd57:2719:9995:0:84ec:f352:26a1:6c59/64 fd57:2719:9995:0:b307:c058:534c:7c9b/64 fe80::8f79:33de:40d:7863/64 
+l4tbr0           DOWN           
+usb0             DOWN           
+usb1             DOWN           
+docker0          DOWN           172.17.0.1/16 

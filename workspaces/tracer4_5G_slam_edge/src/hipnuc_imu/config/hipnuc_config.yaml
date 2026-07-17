@@ -1,0 +1,11 @@
+tracer4_IMU_publisher:
+    ros__parameters:
+        serial_port: "/dev/imu"
+        baud_rate: 115200
+        yaw_offset_deg: 0.0
+        zero_yaw_on_start: true
+        orientation_variance: 0.001218469679
+        angular_velocity_variance: 0.000304617420
+        linear_acceleration_variance: 0.04
+        frame_id: "tracer4/base_link"
+        imu_topic: "/tracer4/IMU_data"

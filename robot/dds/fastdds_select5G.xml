@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+    
+    <transport_descriptors>
+        <transport_descriptor>
+            <transport_id>CustomUDPTransport</transport_id>
+            <type>UDPv4</type>
+            <sendBufferSize>4194304</sendBufferSize>
+            <receiveBufferSize>4194304</receiveBufferSize>
+            <maxMessageSize>65500</maxMessageSize>
+            <interfaceWhiteList>
+                <address>192.168.50.54</address>
+                <address>127.0.0.1</address>
+            </interfaceWhiteList>
+            <TTL>1</TTL>
+        </transport_descriptor>
+    </transport_descriptors>
+
+    <!-- ros2 jammy环境下fastrtps 2.6.11，xml必须增加传输配置default_publisher和default_subscriber，否则会报错；当前配置下，dds流量均由ip 192.168.50.51发出 -->
+    <!-- default publisher profile -->
+    <publisher profile_name="default_publisher" is_default_profile="true">
+        <historyMemoryPolicy>DYNAMIC</historyMemoryPolicy>
+    </publisher>
+
+    <subscriber profile_name="default_subscriber" is_default_profile="true">
+	<historyMemoryPolicy>DYNAMIC</historyMemoryPolicy>
+    </subscriber>
+    
+    <!-- subscriber profile for topic sync_topic -->
+
+
+    <participant profile_name="participant_profile" is_default_profile="true">
+        <rtps>
+            <userTransports>
+                <transport_id>CustomUDPTransport</transport_id>
+            </userTransports>
+            <!-- 禁用内置传输，强制只使用上面定义的 CustomUDPTransport -->
+            <useBuiltinTransports>false</useBuiltinTransports>
+        </rtps>
+    </participant>
+</profiles>

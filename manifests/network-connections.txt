@@ -1,0 +1,4 @@
+Profile 1:802-3-ethernet:enP8p1s0:yes
+docker0:bridge:docker0:no
+测量机器人:802-11-wireless::yes
+湘江时代:802-11-wireless::yes

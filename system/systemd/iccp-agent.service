@@ -1,0 +1,31 @@
+[Unit]
+Description=ICCP Robot Agent
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+ExecStart=/opt/iccp-agent/agent
+WorkingDirectory=/opt/iccp-agent
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+KillMode=control-group
+KillSignal=SIGKILL
+TimeoutStopSec=5
+
+# Resource ceiling: the agent and its child probes (commprobe ros2 CLI,
+# robotinfo collectors) must not starve the robot's perception/SLAM workload.
+# CPUQuota caps the whole cgroup; Nice + best-effort IO deprioritise it.
+# MemoryMax is generous (covers transient ros2 CLI RSS); raise on robots using
+# commprobe auto-discovery with many topics, or use a commProbeTopics whitelist.
+CPUQuota=150%
+MemoryMax=2G
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+Environment=AGENT_CONFIG=/etc/iccp-agent/agent.yaml
+
+[Install]
+WantedBy=multi-user.target

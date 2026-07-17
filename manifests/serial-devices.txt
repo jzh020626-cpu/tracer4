@@ -1,0 +1,2 @@
+lrwxrwxrwx 1 root root         7  7月 16 21:17 /dev/imu -> ttyUSB0
+crw-rw---- 1 root dialout 188, 0  7月 16 21:17 /dev/ttyUSB0
